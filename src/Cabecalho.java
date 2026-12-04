@@ -1,8 +1,4 @@
-/**
- * Cabeçalho do trabalho: dados da faculdade, aluno, professor e tema das perguntas.
- * É exibido na tela assim que o programa é executado.
- * >>> Preencha os campos marcados com os seus dados. <<<
- */
+
 public class Cabecalho {
     private static final String FACULDADE = "Unifan";
     private static final String CURSO     = "Engenharia de Software";
