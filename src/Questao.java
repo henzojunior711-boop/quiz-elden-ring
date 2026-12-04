@@ -1,7 +1,4 @@
-/**
- * Representa uma questão de múltipla escolha do quiz.
- * Dificuldade: 1 = Fácil, 2 = Médio, 3 = Difícil (também vale como pontuação).
- */
+
 public class Questao {
     private final String enunciado;
     private final String[] alternativas;
