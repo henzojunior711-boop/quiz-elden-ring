@@ -2,14 +2,7 @@ import java.io.*;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
-import java.util.Scanner;
-
-/**
- * Quiz de Elden Ring.
- * Regras: 15 questões, pontos por dificuldade (1/2/3),
- * bônus de +2 a partir de 3 acertos seguidos e uma dica 50/50 por partida (digite D).
- * O ranking é salvo em ranking.txt.
- */
+import java.util.Scanner 
 public class Main {
     private static final int TOTAL_QUESTOES = 15;
     private static final int BONUS_SEQUENCIA = 2;
@@ -50,8 +43,6 @@ public class Main {
         }
         sc.close();
     }
-
-    // ---------------------------------------------------------------- partida
 
     private static void jogar(Scanner sc) {
         System.out.print("Digite seu nome, Maculado: ");
@@ -100,14 +91,13 @@ public class Main {
         salvarRanking(nome, pontos, acertos, total);
     }
 
-    /** Mostra a questão e devolve o índice ORIGINAL da alternativa escolhida. */
     private static int perguntar(Scanner sc, Questao q) {
         int n = q.getTotalAlternativas();
         List<Integer> ordem = new ArrayList<>();
         for (int i = 0; i < n; i++) ordem.add(i);
         Collections.shuffle(ordem);
 
-        boolean[] eliminada = new boolean[n]; // por posição exibida
+        boolean[] eliminada = new boolean[n]; 
 
         while (true) {
             System.out.println(q.getEnunciado());
@@ -153,7 +143,7 @@ public class Main {
         return "VOCÊ MORREU";
     }
 
-    // ---------------------------------------------------------------- ranking
+   
 
     private static void salvarRanking(String nome, int pontos, int acertos, int total) {
         try (PrintWriter out = new PrintWriter(new FileWriter(ARQUIVO_RANKING, true))) {
@@ -174,10 +164,10 @@ public class Main {
                     String[] c = linha.split(";");
                     if (c.length != 4) continue;
                     try {
-                        Integer.parseInt(c[1]); // valida a linha
+                        Integer.parseInt(c[1]); 
                         lista.add(c);
                     } catch (NumberFormatException ignorada) {
-                        // linha corrompida: ignora
+                       
                     }
                 }
             } catch (IOException e) {
@@ -201,8 +191,6 @@ public class Main {
         System.out.println("==============================================");
     }
 
-    // ---------------------------------------------------------------- questões
-    // A primeira alternativa de cada questão é a correta (índice 0); o jogo embaralha na exibição.
 
     private static List<Questao> carregarQuestoes() {
         List<Questao> q = new ArrayList<>();
